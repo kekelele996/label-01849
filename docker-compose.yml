@@ -1,0 +1,60 @@
+# ================================
+# MelodyFlow Docker Compose
+# 一键启动音乐播放器服务
+# ================================
+
+services:
+  # =============================
+  # 前端服务 - React SPA
+  # =============================
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: melodyflow-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      music-api:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - melodyflow-network
+    labels:
+      - "com.melodyflow.service=frontend"
+
+  # =============================
+  # 网络音乐 API 服务
+  # NeteaseCloudMusicApi
+  # =============================
+  music-api:
+    image: binaryify/netease_cloud_music_api:latest
+    container_name: melodyflow-music-api
+    ports:
+      - "3001:3000"
+    environment:
+      - PORT=3000
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3000"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+    networks:
+      - melodyflow-network
+    labels:
+      - "com.melodyflow.service=music-api"
+
+networks:
+  melodyflow-network:
+    driver: bridge
+    name: melodyflow-network
+
+# ================================
+# 启动命令: docker compose up -d
+# 
+# 访问地址:
+#   前端: http://localhost:3000
+#   API:  http://localhost:3001
+# ================================

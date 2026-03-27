@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git -C /Users/wwhtur rev-parse --show-toplevel)",
+      "Bash(python3 -c \":*)",
+      "Bash(find /Users/gaobo/repositories/gitlab/评审项目/project/generate/label-01849-comparison/cotv21-pro/frontend/src -name PlayerBar*)",
+      "Bash(find /Users/gaobo/repositories/gitlab/评审项目/project/generate/label-01849-comparison/cotv21-pro/frontend/src -name *.tsx)"
+    ]
+  }
+}

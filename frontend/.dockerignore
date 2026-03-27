@@ -1,0 +1,33 @@
+# Dependencies
+node_modules
+npm-debug.log*
+.pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build output (rebuilt in container)
+dist
+*.local
+
+# IDE & OS
+.idea
+.vscode
+*.swp
+.DS_Store
+Thumbs.db
+
+# Git
+.git
+.gitignore
+
+# Docs & tests (not needed in image)
+*.md
+coverage
+.nyc_output
+__tests__
+*.test.*
+*.spec.*
+
+# Env (use build args if needed)
+.env
+.env.*
